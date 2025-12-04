@@ -105,7 +105,7 @@ export default function ColorPickerPage() {
           thumbTintColor={'#007aff'}
           minimumValue={0}
           maximumValue={255}
-          value={brightnessCycleTime * 2}
+          value={brightnessCycleTime}
           onValueChange={handleBrightnessCycleTimeChange}
         />
         <View style={styles.button}>
