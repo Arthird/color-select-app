@@ -1,0 +1,1 @@
+A mobile application built with Expo (React Native) for controlling an RGB device over Wi-Fi. It allows the user to pick a color from a palette and send it as RGB values  to a device controlled by a microcontroller ESP32 using its local IP address.
