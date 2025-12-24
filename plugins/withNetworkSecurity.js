@@ -2,7 +2,7 @@ const { withAndroidManifest } = require('@expo/config-plugins');
 
 module.exports = function withNetworkSecurity(
   config,
-  customPath = '@xml/network_security_config'
+  customPath = './network_security_config'
 ) {
   return withAndroidManifest(config, config => {
     const manifest = config.modResults;

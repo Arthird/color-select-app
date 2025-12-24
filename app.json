@@ -18,12 +18,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
-
-    },
-    "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "predictiveBackGestureEnabled": false,
+      "usesCleartextTraffic": true
     },
     "plugins": [
       "expo-router",
@@ -40,8 +36,8 @@
         }
       ],
       "expo-secure-store",
-      "./plugins/withNetworkSecurity.js"
-
+      "./plugins/withNetworkSecurity.js",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

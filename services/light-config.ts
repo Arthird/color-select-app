@@ -17,16 +17,24 @@ export default class LightConfig {
     await this.loadFromStorage();
     const [red, green, blue] = this.colorRGBtoArray();
 
-    const body = new URLSearchParams({
+    const params: Record<string, string> = {
       r: red.toString(),
       g: green.toString(),
       b: blue.toString(),
       bmax: this.maxBrightness.toString(),
       bmin: this.minBrightness.toString(),
       time: this.brightnessCycleTime.toString(),
-      ssid: this.accessPointSSID,
-      pass: this.accessPointPass,
-    });
+    };
+
+    if (
+      this.accessPointSSID !== 'factory11' ||
+      this.accessPointPass !== 'factory11'
+    ) {
+      params.ssid = this.accessPointSSID;
+      params.pass = this.accessPointPass;
+    }
+
+    const body = new URLSearchParams(params);
 
     const timeoutMs = 5000;
 
@@ -63,7 +71,7 @@ export default class LightConfig {
     } catch (error) {
       Alert.alert(
         'Ошибка',
-        'Не удалось сохранить настройки. Проверьте подключение к Wi-Fi ESP32.'
+        'Не удалось сохранить настройки (' + error + '). Проверьте подключение к Wi-Fi ESP32.'
       );
     }
   }
